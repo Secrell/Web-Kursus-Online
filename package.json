@@ -1,0 +1,56 @@
+{
+  "name": "it-learning-hub",
+  "version": "1.0.0",
+  "description": "Platform pembelajaran teknologi informasi terlengkap untuk Frontend, Backend, dan Database Development",
+  "type": "module",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "education",
+    "programming",
+    "frontend",
+    "backend",
+    "database",
+    "learning",
+    "tutorial",
+    "web-development",
+    "it-education"
+  ],
+  "author": {
+    "name": "IT Learning Hub Team",
+    "email": "contact@itlearninghub.com",
+    "url": "https://itlearninghub.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/itlearninghub/platform"
+  },
+  "homepage": "https://itlearninghub.com",
+  "dependencies": {},
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "tailwindcss": "^3.3.0",
+    "postcss": "^8.4.32",
+    "autoprefixer": "^10.4.16"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "index.html",
+    "pages/",
+    "assets/",
+    "src/",
+    "README.md"
+  ]
+}

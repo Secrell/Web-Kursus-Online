@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan Lengkap Belajar Programming - IT Learning Hub</title>
+    <meta name="description" content="Panduan lengkap bahasa pemrograman, rekomendasi buku, metode belajar efisien, dan kontak kami">
+    <meta name="keywords" content="Bahasa Pemrograman, Buku Programming, Belajar Coding, Tutorial Programming">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen ">
+    <!-- Header -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <button onclick="goBack()" class="mr-4 text-gray-500 hover:text-gray-700 transition duration-200">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </button>
+                    <h1 class="text-2xl font-bold text-blue-600">Panduan Belajar Programming</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-700 hidden md:block">Panduan Lengkap</span>
+                    <button onclick="logout()" class="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-blue-50 to-indigo-100 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="mb-8">
+                <svg class="w-20 h-20 mx-auto text-blue-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                Panduan Lengkap Belajar Programming
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                Temukan bahasa pemrograman terbaik, buku rekomendasi, dan metode belajar yang efisien untuk memulai karir programming Anda
+            </p>
+        </div>
+    </section>
+
+    <!-- Programming Languages Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Bahasa Pemrograman Populer</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Pilih bahasa pemrograman yang sesuai dengan tujuan dan minat Anda
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- JavaScript -->
+                <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition duration-300">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-2xl font-bold text-yellow-600">JS</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">JavaScript</h3>
+                    <p class="text-gray-600 mb-4">Bahasa pemrograman web yang paling populer. Cocok untuk frontend dan backend development.</p>
+                    <div class="space-y-2 mb-4">
+                        <span class="inline-block bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">Web Development</span>
+                        <span class="inline-block bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">Full Stack</span>
+                        <span class="inline-block bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">Beginner Friendly</span>
+                    </div>
+                    <div class="text-sm text-gray-500">
+                        <strong>Tingkat Kesulitan:</strong> ⭐⭐⭐☆☆<br>
+                        <strong>Popularitas:</strong> ⭐⭐⭐⭐⭐
+                    </div>
+                </div>
+
+                <!-- Python -->
+                <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition duration-300">
+                    <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-2xl font-bold text-blue-600">PY</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Python</h3>
+                    <p class="text-gray-600 mb-4">Bahasa yang mudah dipelajari dan sangat serbaguna. Ideal untuk data science, AI, dan web development.</p>
+                    <div class="space-y-2 mb-4">
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Data Science</span>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">AI/ML</span>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Automation</span>
+                    </div>
+                    <div class="text-sm text-gray-500">
+                        <strong>Tingkat Kesulitan:</strong> ⭐⭐☆☆☆<br>
+                        <strong>Popularitas:</strong> ⭐⭐⭐⭐⭐
+                    </div>
+                </div>
+
+                <!-- Java -->
+                <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition duration-300">
+                    <div class="w-16 h-16 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-2xl font-bold text-red-600">JV</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Java</h3>
+                    <p class="text-gray-600 mb-4">Bahasa yang kuat dan stabil untuk enterprise applications dan Android development.</p>
+                    <div class="space-y-2 mb-4">
+                        <span class="inline-block bg-red-100 text-red-800 text-xs px-2 py-1 rounded">Enterprise</span>
+                        <span class="inline-block bg-red-100 text-red-800 text-xs px-2 py-1 rounded">Android</span>
+                        <span class="inline-block bg-red-100 text-red-800 text-xs px-2 py-1 rounded">Backend</span>
+                    </div>
+                    <div class="text-sm text-gray-500">
+                        <strong>Tingkat Kesulitan:</strong> ⭐⭐⭐⭐☆<br>
+                        <strong>Popularitas:</strong> ⭐⭐⭐⭐☆
+                    </div>
+                </div>
+
+                <!-- PHP -->
+                <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition duration-300">
+                    <div class="w-16 h-16 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-2xl font-bold text-purple-600">PHP</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">PHP</h3>
+                    <p class="text-gray-600 mb-4">Bahasa server-side yang dominan untuk web development. Mudah dipelajari dan banyak digunakan.</p>
+                    <div class="space-y-2 mb-4">
+                        <span class="inline-block bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">Web Backend</span>
+                        <span class="inline-block bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">CMS</span>
+                        <span class="inline-block bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">E-commerce</span>
+                    </div>
+                    <div class="text-sm text-gray-500">
+                        <strong>Tingkat Kesulitan:</strong> ⭐⭐⭐☆☆<br>
+                        <strong>Popularitas:</strong> ⭐⭐⭐⭐☆
+                    </div>
+                </div>
+
+                <!-- C++ -->
+                <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition duration-300">
+                    <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-2xl font-bold text-green-600">C++</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">C++</h3>
+                    <p class="text-gray-600 mb-4">Bahasa low-level yang powerful untuk system programming, game development, dan aplikasi performa tinggi.</p>
+                    <div class="space-y-2 mb-4">
+                        <span class="inline-block bg-green-100 text-green-800 text-xs px-2 py-1 rounded">System Programming</span>
+                        <span class="inline-block bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Game Dev</span>
+                        <span class="inline-block bg-green-100 text-green-800 text-xs px-2 py-1 rounded">High Performance</span>
+                    </div>
+                    <div class="text-sm text-gray-500">
+                        <strong>Tingkat Kesulitan:</strong> ⭐⭐⭐⭐⭐<br>
+                        <strong>Popularitas:</strong> ⭐⭐⭐⭐☆
+                    </div>
+                </div>
+
+                <!-- Go -->
+                <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition duration-300">
+                    <div class="w-16 h-16 bg-cyan-100 rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-2xl font-bold text-cyan-600">GO</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Go (Golang)</h3>
+                    <p class="text-gray-600 mb-4">Bahasa modern dari Google yang cepat dan efisien untuk microservices dan cloud computing.</p>
+                    <div class="space-y-2 mb-4">
+                        <span class="inline-block bg-cyan-100 text-cyan-800 text-xs px-2 py-1 rounded">Microservices</span>
+                        <span class="inline-block bg-cyan-100 text-cyan-800 text-xs px-2 py-1 rounded">Cloud</span>
+                        <span class="inline-block bg-cyan-100 text-cyan-800 text-xs px-2 py-1 rounded">Concurrent</span>
+                    </div>
+                    <div class="text-sm text-gray-500">
+                        <strong>Tingkat Kesulitan:</strong> ⭐⭐⭐☆☆<br>
+                        <strong>Popularitas:</strong> ⭐⭐⭐⭐☆
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book Recommendations Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Rekomendasi Buku Programming</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Buku-buku terbaik untuk meningkatkan skill programming Anda dari level pemula hingga expert
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Book 1 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-20 h-28 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">
+                            📚
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Clean Code</h3>
+                            <p class="text-sm text-gray-600 mb-2">oleh Robert C. Martin</p>
+                            <div class="flex items-center mb-2">
+                                <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                                <span class="text-sm text-gray-500 ml-2">4.4/5</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-3">Panduan menulis kode yang bersih, mudah dibaca, dan maintainable.</p>
+                            <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Best Practices</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 2 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-20 h-28 bg-gradient-to-br from-green-500 to-teal-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">
+                            📖
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">JavaScript: The Good Parts</h3>
+                            <p class="text-sm text-gray-600 mb-2">oleh Douglas Crockford</p>
+                            <div class="flex items-center mb-2">
+                                <span class="text-yellow-400">⭐⭐⭐⭐☆</span>
+                                <span class="text-sm text-gray-500 ml-2">4.1/5</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-3">Memahami bagian terbaik dari JavaScript dan menghindari pitfall.</p>
+                            <span class="inline-block bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 3 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-20 h-28 bg-gradient-to-br from-red-500 to-pink-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">
+                            📚
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Python Crash Course</h3>
+                            <p class="text-sm text-gray-600 mb-2">oleh Eric Matthes</p>
+                            <div class="flex items-center mb-2">
+                                <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                                <span class="text-sm text-gray-500 ml-2">4.6/5</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-3">Panduan praktis untuk belajar Python dari nol hingga mahir.</p>
+                            <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Python</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 4 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-20 h-28 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">
+                            📘
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Design Patterns</h3>
+                            <p class="text-sm text-gray-600 mb-2">oleh Gang of Four</p>
+                            <div class="flex items-center mb-2">
+                                <span class="text-yellow-400">⭐⭐⭐⭐☆</span>
+                                <span class="text-sm text-gray-500 ml-2">4.2/5</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-3">Pola-pola desain yang fundamental dalam software engineering.</p>
+                            <span class="inline-block bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">Architecture</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 5 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-20 h-28 bg-gradient-to-br from-orange-500 to-red-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">
+                            📕
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">You Don't Know JS</h3>
+                            <p class="text-sm text-gray-600 mb-2">oleh Kyle Simpson</p>
+                            <div class="flex items-center mb-2">
+                                <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                                <span class="text-sm text-gray-500 ml-2">4.5/5</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-3">Seri buku yang membahas JavaScript secara mendalam.</p>
+                            <span class="inline-block bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 6 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-20 h-28 bg-gradient-to-br from-teal-500 to-cyan-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">
+                            📗
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">The Pragmatic Programmer</h3>
+                            <p class="text-sm text-gray-600 mb-2">oleh Andrew Hunt</p>
+                            <div class="flex items-center mb-2">
+                                <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                                <span class="text-sm text-gray-500 ml-2">4.3/5</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-3">Filosofi dan praktik terbaik dalam pengembangan software.</p>
+                            <span class="inline-block bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Career</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Tips Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Tips Belajar Programming yang Efisien</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Strategi dan metode terbukti untuk mempercepat pembelajaran programming Anda
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <!-- Tip 1 -->
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-8">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Practice by Building Projects</h3>
+                    <p class="text-gray-600 mb-4">Jangan hanya membaca teori. Bangun project nyata untuk mengaplikasikan ilmu yang sudah dipelajari.</p>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Mulai dengan project sederhana</li>
+                        <li>• Tingkatkan kompleksitas secara bertahap</li>
+                        <li>• Dokumentasikan progress Anda</li>
+                        <li>• Share project di GitHub</li>
+                    </ul>
+                </div>
+
+                <!-- Tip 2 -->
+                <div class="bg-gradient-to-br from-green-50 to-teal-50 rounded-xl p-8">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Join Developer Communities</h3>
+                    <p class="text-gray-600 mb-4">Bergabung dengan komunitas developer untuk networking, belajar, dan mendapat dukungan.</p>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Stack Overflow untuk Q&A</li>
+                        <li>• GitHub untuk collaboration</li>
+                        <li>• Discord/Slack communities</li>
+                        <li>• Local meetups dan events</li>
+                    </ul>
+                </div>
+
+                <!-- Tip 3 -->
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-8">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Consistent Daily Practice</h3>
+                    <p class="text-gray-600 mb-4">Konsistensi lebih penting daripada intensitas. Luangkan waktu setiap hari untuk coding.</p>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Minimal 1 jam per hari</li>
+                        <li>• Buat jadwal belajar yang realistis</li>
+                        <li>• Gunakan teknik Pomodoro</li>
+                        <li>• Track progress dengan tools</li>
+                    </ul>
+                </div>
+
+                <!-- Tip 4 -->
+                <div class="bg-gradient-to-br from-orange-50 to-red-50 rounded-xl p-8">
+                    <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Learn by Teaching Others</h3>
+                    <p class="text-gray-600 mb-4">Mengajar orang lain adalah cara terbaik untuk menguatkan pemahaman Anda sendiri.</p>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Tulis blog tutorial</li>
+                        <li>• Buat video pembelajaran</li>
+                        <li>• Mentoring junior developers</li>
+                        <li>• Jawab pertanyaan di forum</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Learning Path -->
+            <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl p-8 text-white text-center">
+                <h3 class="text-2xl font-bold mb-4">Roadmap Belajar Programming</h3>
+                <p class="text-blue-100 mb-6 max-w-2xl mx-auto">
+                    Ikuti langkah-langkah sistematis untuk menjadi programmer yang kompeten
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-left">
+                    <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                        <div class="text-2xl font-bold mb-2">1</div>
+                        <h4 class="font-semibold mb-2">Foundation</h4>
+                        <p class="text-sm text-blue-100">Pelajari dasar-dasar programming dan logika</p>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                        <div class="text-2xl font-bold mb-2">2</div>
+                        <h4 class="font-semibold mb-2">Choose Language</h4>
+                        <p class="text-sm text-blue-100">Pilih bahasa pemrograman sesuai tujuan</p>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                        <div class="text-2xl font-bold mb-2">3</div>
+                        <h4 class="font-semibold mb-2">Build Projects</h4>
+                        <p class="text-sm text-blue-100">Praktik dengan membangun project nyata</p>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                        <div class="text-2xl font-bold mb-2">4</div>
+                        <h4 class="font-semibold mb-2">Specialize</h4>
+                        <p class="text-sm text-blue-100">Fokus pada spesialisasi tertentu</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA Section -->
+    <section class="py-16 bg-gradient-to-r from-blue-600 to-purple-600">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-8">
+                <div class="mb-6">
+                    <svg class="w-16 h-16 mx-auto text-white mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-3xl font-bold text-white mb-4">Butuh Bantuan atau Punya Pertanyaan?</h2>
+                <p class="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
+                    Tim ahli kami siap membantu Anda memilih path pembelajaran yang tepat. Jangan ragu untuk menghubungi kami!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="goToContact()" class="bg-white text-blue-600 hover:bg-gray-100 font-semibold py-3 px-8 rounded-lg transition duration-200 flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        Hubungi Kami
+                    </button>
+                    <button onclick="goBack()" class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-blue-600 font-semibold py-3 px-8 rounded-lg transition duration-200 flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
+                        Kembali ke Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-400 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 IT Learning Hub. Semua hak dilindungi. | Panduan Programming Terlengkap</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Simple authentication check
+        function checkAuth() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (!isLoggedIn || isLoggedIn !== 'true') {
+                alert('Anda harus login terlebih dahulu!');
+                window.location.href = '../index.html';
+                return false;
+            }
+            return true;
+        }
+
+        function goBack() {
+            window.location.href = 'beranda.html';
+        }
+
+        function goToContact() {
+            window.location.href = 'kontak.html';
+        }
+
+        function logout() {
+            if (confirm('Apakah Anda yakin ingin logout?')) {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('userName');
+                localStorage.removeItem('loginTime');
+                
+                alert('Logout berhasil!');
+                window.location.href = '../index.html';
+            }
+        }
+
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+        });
+    </script>
+</body>
+</html>
+
+

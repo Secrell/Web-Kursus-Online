@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Management - IT Learning Hub</title>
+    <meta name="description" content="Pelajari Database Management - SQL, NoSQL, MySQL, PostgreSQL, MongoDB dan teknologi database modern lainnya">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <button onclick="goBack()" class="mr-4 text-gray-500 hover:text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </button>
+                    <h1 class="text-2xl font-bold text-primary">Database Management</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="beranda.html" class="text-gray-700 hover:text-primary transition duration-200">Beranda</a>
+                    <button onclick="goToContact()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200 flex items-center">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        Kontak
+                    </button>
+                    <button onclick="logout()" class="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-r from-yellow-500 to-orange-600 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">Database Management</h1>
+            <p class="text-xl md:text-2xl mb-8">Kelola data dengan efisien dan aman</p>
+            <div class="flex justify-center">
+                <svg class="w-32 h-32 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Introduction -->
+    <div class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Apa itu Database Management?</h2>
+                <p class="text-lg text-gray-600">
+                    Database Management adalah proses mengelola, menyimpan, mengorganisir, dan mengambil data dengan efisien. 
+                    Database administrator dan developer database bertanggung jawab untuk merancang struktur database, 
+                    memastikan keamanan data, optimasi performa, dan memelihara integritas data dalam sistem aplikasi.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Database Types -->
+    <div class="bg-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Jenis-jenis Database</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <!-- Relational Databases -->
+                <div class="bg-gradient-to-br from-blue-100 to-blue-200 rounded-xl p-8 hover:shadow-lg transition-shadow">
+                    <div class="text-blue-600 mb-4">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 0V17m0-10a2 2 0 012-2h2a2 2 0 012 2v3m0 4v1a2 2 0 01-2 2h-2a2 2 0 01-2-2v-1m0 0V7"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Relational Database (SQL)</h3>
+                    <p class="text-gray-600 mb-4">
+                        Database yang menggunakan struktur tabel dengan relasi antar data. Menggunakan SQL (Structured Query Language) 
+                        untuk manipulasi data dan mendukung ACID properties.
+                    </p>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li>• <strong>MySQL:</strong> Open-source, populer untuk web development</li>
+                        <li>• <strong>PostgreSQL:</strong> Advanced features, mendukung JSON</li>
+                        <li>• <strong>SQL Server:</strong> Microsoft database solution</li>
+                        <li>• <strong>Oracle:</strong> Enterprise-level database</li>
+                        <li>• <strong>SQLite:</strong> Lightweight, embedded database</li>
+                    </ul>
+                </div>
+
+                <!-- NoSQL Databases -->
+                <div class="bg-gradient-to-br from-green-100 to-green-200 rounded-xl p-8 hover:shadow-lg transition-shadow">
+                    <div class="text-green-600 mb-4">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">NoSQL Database</h3>
+                    <p class="text-gray-600 mb-4">
+                        Database non-relational yang fleksibel untuk data tidak terstruktur. Cocok untuk big data, 
+                        real-time applications, dan scalability horizontal.
+                    </p>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li>• <strong>MongoDB:</strong> Document-based database</li>
+                        <li>• <strong>Redis:</strong> In-memory key-value store</li>
+                        <li>• <strong>Cassandra:</strong> Wide-column database</li>
+                        <li>• <strong>Neo4j:</strong> Graph database</li>
+                        <li>• <strong>DynamoDB:</strong> AWS managed NoSQL</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SQL Fundamentals -->
+    <div class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">SQL Fundamentals</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-3xl font-bold text-blue-600 mb-2">SELECT</div>
+                    <p class="text-gray-600">Mengambil data dari database</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-3xl font-bold text-green-600 mb-2">INSERT</div>
+                    <p class="text-gray-600">Menambahkan data baru</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-3xl font-bold text-yellow-600 mb-2">UPDATE</div>
+                    <p class="text-gray-600">Memperbarui data yang ada</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-3xl font-bold text-red-600 mb-2">DELETE</div>
+                    <p class="text-gray-600">Menghapus data</p>
+                </div>
+            </div>
+
+            <!-- SQL Example -->
+            <div class="mt-12 bg-gray-800 rounded-lg p-6">
+                <h3 class="text-xl font-bold text-white mb-4">Contoh Query SQL</h3>
+                <div class="bg-gray-900 rounded p-4 overflow-x-auto">
+                    <code class="text-green-400 text-sm">
+                        <span class="text-blue-400">-- Membuat tabel users</span><br>
+                        <span class="text-yellow-400">CREATE TABLE</span> users (<br>
+                        &nbsp;&nbsp;id <span class="text-yellow-400">INT</span> <span class="text-yellow-400">PRIMARY KEY</span> <span class="text-yellow-400">AUTO_INCREMENT</span>,<br>
+                        &nbsp;&nbsp;name <span class="text-yellow-400">VARCHAR</span>(100) <span class="text-yellow-400">NOT NULL</span>,<br>
+                        &nbsp;&nbsp;email <span class="text-yellow-400">VARCHAR</span>(100) <span class="text-yellow-400">UNIQUE</span>,<br>
+                        &nbsp;&nbsp;created_at <span class="text-yellow-400">TIMESTAMP</span> <span class="text-yellow-400">DEFAULT</span> <span class="text-yellow-400">CURRENT_TIMESTAMP</span><br>
+                        );<br><br>
+                        
+                        <span class="text-blue-400">-- Menambahkan data</span><br>
+                        <span class="text-yellow-400">INSERT INTO</span> users (name, email) <br>
+                        <span class="text-yellow-400">VALUES</span> (<span class="text-green-300">'John Doe'</span>, <span class="text-green-300">'john@example.com'</span>);<br><br>
+                        
+                        <span class="text-blue-400">-- Mengambil data</span><br>
+                        <span class="text-yellow-400">SELECT</span> * <span class="text-yellow-400">FROM</span> users <br>
+                        <span class="text-yellow-400">WHERE</span> email <span class="text-yellow-400">LIKE</span> <span class="text-green-300">'%@example.com'</span> <br>
+                        <span class="text-yellow-400">ORDER BY</span> created_at <span class="text-yellow-400">DESC</span>;
+                    </code>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Database Design Concepts -->
+    <div class="bg-gray-100 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Konsep Database Design</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Normalization</h3>
+                    <p class="text-gray-600">Proses mengorganisir data untuk mengurangi redundansi dan meningkatkan integritas data melalui First, Second, dan Third Normal Form.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Relationships</h3>
+                    <p class="text-gray-600">Hubungan antar tabel: One-to-One, One-to-Many, dan Many-to-Many menggunakan foreign keys untuk menjaga referential integrity.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Indexing</h3>
+                    <p class="text-gray-600">Struktur data yang meningkatkan kecepatan query dengan membuat pointer ke lokasi data dalam tabel untuk optimasi performa.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">ACID Properties</h3>
+                    <p class="text-gray-600">Atomicity, Consistency, Isolation, Durability - prinsip fundamental untuk memastikan reliabilitas transaksi database.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Backup & Recovery</h3>
+                    <p class="text-gray-600">Strategi pencadangan data dan pemulihan untuk melindungi dari kehilangan data dan memastikan business continuity.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Security</h3>
+                    <p class="text-gray-600">Implementasi keamanan database melalui user management, encryption, access control, dan auditing untuk melindungi data sensitif.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Database Tools -->
+    <div class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Tools Database Management</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- MySQL Workbench -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+                    <div class="text-orange-600 mb-4">
+                        <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.151zM5.77 18.695h-.927a50.854 50.854 0 00-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a72.892 72.892 0 00-.195 4.41H.088c.055-5.993.827-6.035.827-6.035h1.24l1.175 3.65h.01l1.187-3.65h1.24s.772.042.827 6.035h-.824zM9.678 18.7c-.243.038-.54.04-.856.04-1.752 0-3.108-.543-3.108-2.184 0-1.641 1.356-2.184 3.108-2.184.316 0 .613.002.856.04v4.288zm-.327-3.664c-.158-.027-.315-.04-.473-.04-1.027 0-1.642.436-1.642 1.080 0 .644.615 1.08 1.642 1.08.158 0 .315-.013.473-.04v-2.08zM12.678 18.695h-.327v-4.288h.327v4.288zM14.694 18.695h-.327v-4.288h.327v4.288zM16.694 18.695h-.327v-4.288h.327v4.288z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">MySQL Workbench</h3>
+                    <p class="text-gray-600 mb-4">Visual tool untuk MySQL database design, development, dan administration</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Query Editor</li>
+                        <li>• Database Design</li>
+                        <li>• Performance Monitoring</li>
+                        <li>• Data Migration</li>
+                    </ul>
+                </div>
+
+                <!-- pgAdmin -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+                    <div class="text-blue-600 mb-4">
+                        <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.111 5.441c-.777-.777-2.18-1.554-4.359-1.554-1.554 0-2.886.777-3.663 1.554-.777.777-1.554 2.18-1.554 4.359v8.718c0 2.18.777 3.582 1.554 4.359.777.777 2.109 1.554 3.663 1.554 2.18 0 3.582-.777 4.359-1.554.777-.777 1.554-2.18 1.554-4.359V9.8c0-2.18-.777-3.582-1.554-4.359z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">pgAdmin</h3>
+                    <p class="text-gray-600 mb-4">Web-based administration tool untuk PostgreSQL database</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Web Interface</li>
+                        <li>• SQL Query Tool</li>
+                        <li>• Database Monitoring</li>
+                        <li>• Backup Management</li>
+                    </ul>
+                </div>
+
+                <!-- MongoDB Compass -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+                    <div class="text-green-600 mb-4">
+                        <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-3.032.284-6.017.869-9.06.024-.117.05-.234.07-.352.008-.043.018-.086.024-.13.028-.117.05-.235.073-.352.015-.079.025-.16.04-.24.01-.043.024-.085.027-.13.05-.242.1-.487.156-.732.024-.106.053-.21.08-.318l.044-.199c.013-.06.029-.117.04-.18.02-.096.047-.19.068-.287.05-.22.1-.442.147-.665.04-.19.075-.38.118-.57.206-1.005.47-2.117 1.17-3.201z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">MongoDB Compass</h3>
+                    <p class="text-gray-600 mb-4">GUI untuk MongoDB dengan visual query building dan data exploration</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Visual Query Builder</li>
+                        <li>• Document Viewer</li>
+                        <li>• Performance Insights</li>
+                        <li>• Schema Analysis</li>
+                    </ul>
+                </div>
+
+                <!-- DBeaver -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+                    <div class="text-purple-600 mb-4">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">DBeaver</h3>
+                    <p class="text-gray-600 mb-4">Universal database tool yang mendukung berbagai jenis database</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Multi-database Support</li>
+                        <li>• SQL Editor</li>
+                        <li>• Data Visualization</li>
+                        <li>• ERD Generation</li>
+                    </ul>
+                </div>
+
+                <!-- Navicat -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+                    <div class="text-red-600 mb-4">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Navicat</h3>
+                    <p class="text-gray-600 mb-4">Premium database management tool dengan advanced features</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Data Modeling</li>
+                        <li>• Data Synchronization</li>
+                        <li>• Report Builder</li>
+                        <li>• Cloud Integration</li>
+                    </ul>
+                </div>
+
+                <!-- phpMyAdmin -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+                    <div class="text-indigo-600 mb-4">
+                        <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.568 14.34c-.297.149-.595.298-.892.447-.298.149-.744.298-1.191.298-.447 0-.744-.149-.892-.298-.149-.149-.298-.447-.298-.744V9.957c0-.297.149-.595.298-.744.149-.149.447-.298.892-.298.447 0 .893.149 1.191.298.297.149.595.298.892.447v4.382z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">phpMyAdmin</h3>
+                    <p class="text-gray-600 mb-4">Web-based MySQL administration tool yang populer</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Web-based Interface</li>
+                        <li>• Import/Export Data</li>
+                        <li>• User Management</li>
+                        <li>• Easy Installation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Learning Path -->
+    <div class="bg-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Jalur Pembelajaran Database</h2>
+            <div class="space-y-8">
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">1</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Database Fundamentals</h3>
+                        <p class="text-gray-600">Pelajari konsep dasar database, DBMS, data modeling, dan perbedaan antara SQL dan NoSQL database.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">2</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">SQL Mastery</h3>
+                        <p class="text-gray-600">Kuasai SQL syntax, queries, joins, subqueries, functions, dan stored procedures untuk manipulasi data yang efektif.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">3</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Database Design</h3>
+                        <p class="text-gray-600">Belajar normalization, ERD (Entity Relationship Diagram), dan best practices dalam perancangan database schema.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">4</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Performance & Security</h3>
+                        <p class="text-gray-600">Optimasi performa database melalui indexing, query optimization, dan implementasi security best practices.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">5</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Advanced Topics</h3>
+                        <p class="text-gray-600">Pelajari backup/recovery, replication, sharding, dan teknologi database modern seperti data warehousing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Career Prospects -->
+    <div class="bg-gray-100 py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Prospek Karir Database Specialist</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg p-6 shadow-md">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Database Administrator</h3>
+                    <p class="text-gray-600 mb-4">Mengelola dan memelihara sistem database</p>
+                    <div class="text-2xl font-bold text-primary">Rp 8-15 juta/bulan</div>
+                </div>
+                <div class="bg-white rounded-lg p-6 shadow-md">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Data Engineer</h3>
+                    <p class="text-gray-600 mb-4">Membangun dan optimasi sistem data pipeline</p>
+                    <div class="text-2xl font-bold text-primary">Rp 12-22 juta/bulan</div>
+                </div>
+                <div class="bg-white rounded-lg p-6 shadow-md">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Database Architect</h3>
+                    <p class="text-gray-600 mb-4">Merancang arsitektur database enterprise</p>
+                    <div class="text-2xl font-bold text-primary">Rp 20-35 juta/bulan</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resources -->
+    <div class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Sumber Belajar Recommended</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="border rounded-lg p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Online Courses</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>• SQLBolt (Gratis)</li>
+                        <li>• W3Schools SQL Tutorial (Gratis)</li>
+                        <li>• Coursera Database Courses</li>
+                        <li>• Udemy SQL & Database</li>
+                        <li>• Khan Academy Intro to SQL</li>
+                    </ul>
+                </div>
+                <div class="border rounded-lg p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Practice Platforms</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>• SQLZoo</li>
+                        <li>• LeetCode Database</li>
+                        <li>• HackerRank SQL</li>
+                        <li>• Codecademy SQL</li>
+                        <li>• DataCamp SQL Track</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 IT Learning Hub. Semua hak dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (!isLoggedIn || isLoggedIn !== 'true') {
+                alert('Anda harus login terlebih dahulu!');
+                window.location.href = '../index.html';
+                return;
+            }
+        });
+
+        function goBack() {
+            window.location.href = 'beranda.html';
+        }
+
+        function goToContact() {
+            window.location.href = 'kontak.html';
+        }
+
+        function logout() {
+            if (confirm('Apakah Anda yakin ingin logout?')) {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('userName');
+                localStorage.removeItem('loginTime');
+                
+                alert('Logout berhasil!');
+                window.location.href = '../index.html';
+            }
+        }
+    </script>
+</body>
+</html>
